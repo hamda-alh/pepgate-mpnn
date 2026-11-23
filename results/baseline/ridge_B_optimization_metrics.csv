@@ -1,0 +1,23 @@
+,0
+Number of pools,360.0
+Forced mean improvement,0.2365
+Forced random improvement,0.002813187429854093
+Forced advantage over random,0.23368681257014592
+Forced improvement rate (%),68.33333333333333
+Forced worsening rate (%),30.555555555555557
+Random forced improvement rate (%),49.681277056277054
+Best candidate selected (%),35.55555555555556
+Forced mean regret,0.22733333333333333
+Optional mean improvement,0.2764444444444444
+Optional random improvement,0.001946175044091707
+Optional advantage over random,0.27449826940035277
+Optional oracle improvement,0.4758333333333334
+Optional mean regret,0.1993888888888889
+Optional improvement rate (%),60.83333333333333
+Optional worsening rate (%),10.833333333333334
+Optional no-change rate (%),28.333333333333332
+Random optional improvement rate (%),42.0136684303351
+Random optional worsening rate (%),41.425966009299344
+Edit rate (%),72.5
+Success when edited (%),83.9080459770115
+Missed opportunities,66.0

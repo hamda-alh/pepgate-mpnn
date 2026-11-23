@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+models/baseline/rf_A.joblib
+models/baseline/rf_B.joblib
