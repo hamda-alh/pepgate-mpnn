@@ -142,3 +142,67 @@ def validation_mae(model, loader, device, mean, std):
         total_molecules += batch.num_graphs
 
     return total_error / total_molecules
+
+
+def fit_model(
+    model, train_loader, val_loader, optimizer,
+    device, mean, std, max_epochs=100,
+    patience=15, checkpoint_path=None
+):
+    """Train the MPNN and save the best validation model."""
+
+    best_mae = float("inf")
+    best_epoch = 0
+    epochs_without_improvement = 0
+    history = []
+
+    for epoch in range(1, max_epochs + 1):
+
+        train_loss = train_one_epoch(
+            model, train_loader, optimizer, device
+        )
+
+        val_mae = validation_mae(
+            model, val_loader, device, mean, std
+        )
+
+        history.append({
+            "epoch": epoch,
+            "train_mse": train_loss,
+            "val_mae": val_mae
+        })
+
+        # Keep the best model
+        if val_mae < best_mae - 1e-4:
+            best_mae = val_mae
+            best_epoch = epoch
+            epochs_without_improvement = 0
+
+            if checkpoint_path is not None:
+                torch.save({
+                    "model_state_dict": model.state_dict(),
+                    "target_mean": mean,
+                    "target_std": std,
+                    "best_epoch": epoch,
+                    "val_mae": val_mae
+                }, checkpoint_path)
+
+        else:
+            epochs_without_improvement += 1
+
+        print(
+            f"Epoch {epoch:03d} | "
+            f"Train MSE: {train_loss:.4f} | "
+            f"Val MAE: {val_mae:.4f}",
+            flush=True
+        )
+
+        # Stop if validation performance stops improving
+        if epochs_without_improvement >= patience:
+            print(f"\nEarly stopping at epoch {epoch}")
+            break
+
+    print(f"\nBest epoch: {best_epoch}")
+    print(f"Best validation MAE: {best_mae:.4f}")
+
+    return pd.DataFrame(history)
