@@ -118,3 +118,17 @@ def smiles_to_graph(smiles):
         "edge_attr": edge_attr,
     }
 
+
+
+def smiles_to_data(smiles):
+    """Convert SMILES into a PyTorch Geometric Data object."""
+    import torch
+    from torch_geometric.data import Data
+
+    graph = smiles_to_graph(smiles)
+
+    return Data(
+        x=torch.tensor(graph["x"], dtype=torch.float32),
+        edge_index=torch.tensor(graph["edge_index"].copy(), dtype=torch.long),
+        edge_attr=torch.tensor(graph["edge_attr"], dtype=torch.float32),
+    )
