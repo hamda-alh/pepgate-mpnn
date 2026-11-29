@@ -1,3 +1,4 @@
+
 import argparse
 import json
 import sys
@@ -56,18 +57,25 @@ def main():
 
     # Experiment settings
     seed = args.seed
+    batch_size = 32
+    learning_rate = 0.001
+    max_epochs = 200
+    patience = 25
+
     use_desc = args.features in ["descriptors", "all"]
     use_fp = args.features in ["fingerprints", "all"]
 
     torch.manual_seed(seed)
     np.random.seed(seed)
 
+    # Automatically select CPU or GPU
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    if device.type != "cuda":
-        raise RuntimeError("GPU not available. Submit through Slurm.")
+    print("Device:", device, flush=True)
 
-    print("GPU:", torch.cuda.get_device_name(0), flush=True)
+    if device.type == "cuda":
+        print("GPU:", torch.cuda.get_device_name(0), flush=True)
+
     print("Features:", args.features, flush=True)
 
     # Load frozen Experiment A split
@@ -91,14 +99,20 @@ def main():
         val, mean, std, use_desc, use_fp, scaler
     )
 
+    # Shuffled loader for training
     train_loader = DataLoader(
-        train_graphs, batch_size=32, shuffle=True
+        train_graphs, 
+        batch_size=batch_size, 
+        shuffle=True,
+        generator = torch.Generator().manual_seed(seed)
     )
+
+    # Non-shuffled loaders for evaluation
     train_eval_loader = DataLoader(
-        train_graphs, batch_size=32
+        train_graphs, batch_size=batch_size, shuffle=False
     )
     val_loader = DataLoader(
-        val_graphs, batch_size=32
+        val_graphs, batch_size=batch_size, shuffle=False
     )
 
     print("Training records:", len(train_graphs), flush=True)
@@ -111,7 +125,7 @@ def main():
     ).to(device)
 
     optimizer = torch.optim.AdamW(
-        model.parameters(), lr=0.001
+        model.parameters(), lr=learning_rate
     )
 
     name = f"A_{args.features}_seed{seed}"
@@ -123,26 +137,27 @@ def main():
 
     checkpoint = model_dir / f"{name}.pt"
 
-    # Train model
+    # Train model and monitor training/validation MAE
     history = fit_model(
         model, train_loader, val_loader, optimizer,
         device, mean, std,
-        max_epochs=100,
-        patience=15,
-        checkpoint_path=checkpoint
+        max_epochs=max_epochs,
+        patience=patience,
+        checkpoint_path=checkpoint,
+        train_eval_loader=train_eval_loader
     )
 
     history.to_csv(
         result_dir / f"{name}_history.csv", index=False
     )
 
-    # Reload best model
+    # Reload best validation checkpoint
     saved = torch.load(
         checkpoint, map_location=device, weights_only=True
     )
     model.load_state_dict(saved["model_state_dict"])
 
-    # Evaluate regression
+    # Evaluate on original PAMPA scale
     y_train, pred_train = predict(
         model, train_eval_loader, device, mean, std
     )
@@ -155,7 +170,7 @@ def main():
         "Validation": regression_metrics(y_val, pred_val)
     }).T
 
-    print("\nRegression metrics:")
+    print("\nFinal regression metrics:")
     print(metrics.round(4).to_string(), flush=True)
 
     metrics.to_csv(result_dir / f"{name}_metrics.csv")
@@ -164,6 +179,7 @@ def main():
     predictions = val[
         ["Source", "Structurally_Unique_ID", "PAMPA"]
     ].copy()
+
     predictions["predicted_PAMPA"] = pred_val
 
     predictions.to_csv(
@@ -177,7 +193,7 @@ def main():
             scaler, model_dir / f"{name}_scaler.joblib"
         )
 
-    # Save configuration
+    # Save experiment settings
     config = {
         "experiment": "A",
         "features": args.features,
@@ -185,10 +201,10 @@ def main():
         "hidden_dim": 128,
         "num_layers": 3,
         "dropout": 0.1,
-        "batch_size": 32,
-        "learning_rate": 0.001,
-        "max_epochs": 100,
-        "patience": 15,
+        "batch_size": batch_size,
+        "learning_rate": learning_rate,
+        "max_epochs": max_epochs,
+        "patience": patience,
         "best_epoch": saved["best_epoch"],
         "target_mean": mean,
         "target_std": std
@@ -197,7 +213,7 @@ def main():
     with open(result_dir / f"{name}_config.json", "w") as f:
         json.dump(config, f, indent=2)
 
-    print("\nModel and results saved.", flush=True)
+    print("\nModel and results saved successfully.", flush=True)
 
 
 if __name__ == "__main__":

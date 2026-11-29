@@ -1,3 +1,4 @@
+
 import argparse
 import json
 import sys
@@ -42,19 +43,19 @@ def main():
     seed = args.seed
     batch_size = 32
     learning_rate = 0.001
-    max_epochs = 100
-    patience = 15
+    max_epochs = 200
+    patience = 25
 
     torch.manual_seed(seed)
     np.random.seed(seed)
 
+    # Automatically select CPU or GPU
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    if device.type != "cuda":
-        raise RuntimeError("GPU not available. Run training through Slurm.")
-
     print("Device:", device, flush=True)
-    print("GPU:", torch.cuda.get_device_name(0), flush=True)
+
+    if device.type == "cuda":
+        print("GPU:", torch.cuda.get_device_name(0), flush=True)
 
     # Load Experiment A
     train, val = load_experiment_a()
@@ -63,14 +64,20 @@ def main():
     train_graphs = make_graphs(train, mean, std)
     val_graphs = make_graphs(val, mean, std)
 
+    # Shuffled loader for training
     train_loader = DataLoader(
-        train_graphs, batch_size=batch_size, shuffle=True
+        train_graphs, 
+        batch_size=batch_size, 
+        shuffle=True,
+        generator = torch.Generator().manual_seed(seed)
     )
+
+    # Non-shuffled loaders for evaluation
     train_eval_loader = DataLoader(
-        train_graphs, batch_size=batch_size
+        train_graphs, batch_size=batch_size, shuffle=False
     )
     val_loader = DataLoader(
-        val_graphs, batch_size=batch_size
+        val_graphs, batch_size=batch_size, shuffle=False
     )
 
     print("Training records:", len(train_graphs), flush=True)
@@ -92,13 +99,14 @@ def main():
 
     checkpoint = model_dir / f"{name}.pt"
 
-    # Train and select best model
+    # Train model and monitor both training and validation MAE
     history = fit_model(
         model, train_loader, val_loader, optimizer,
         device, mean, std,
         max_epochs=max_epochs,
         patience=patience,
-        checkpoint_path=checkpoint
+        checkpoint_path=checkpoint,
+        train_eval_loader=train_eval_loader
     )
 
     history.to_csv(
@@ -125,7 +133,7 @@ def main():
     }).T
 
     print("\nFinal regression metrics:")
-    print(metrics.round(4).to_string())
+    print(metrics.round(4).to_string(), flush=True)
 
     metrics.to_csv(result_dir / f"{name}_metrics.csv")
 

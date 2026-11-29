@@ -1,0 +1,15 @@
+{
+  "experiment": "A",
+  "features": "descriptors",
+  "seed": 2026,
+  "hidden_dim": 128,
+  "num_layers": 3,
+  "dropout": 0.1,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "max_epochs": 200,
+  "patience": 25,
+  "best_epoch": 87,
+  "target_mean": -5.784786644951139,
+  "target_std": 0.6785072798037793
+}

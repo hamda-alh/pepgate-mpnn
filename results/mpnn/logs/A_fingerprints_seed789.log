@@ -1,0 +1,70 @@
+/home/hamdaalhosani/Downloads/yes/envs/pepgate-mpnn/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Device: cpu
+Features: fingerprints
+Training records: 3070
+Validation records: 383
+Epoch 001 | Train MSE: 1.0543 | Train MAE: 0.4256 | Val MAE: 0.4227
+Epoch 002 | Train MSE: 0.6825 | Train MAE: 0.3805 | Val MAE: 0.3962
+Epoch 003 | Train MSE: 0.5704 | Train MAE: 0.3715 | Val MAE: 0.3908
+Epoch 004 | Train MSE: 0.4998 | Train MAE: 0.3239 | Val MAE: 0.3418
+Epoch 005 | Train MSE: 0.4114 | Train MAE: 0.2962 | Val MAE: 0.3089
+Epoch 006 | Train MSE: 0.3352 | Train MAE: 0.2723 | Val MAE: 0.2917
+Epoch 007 | Train MSE: 0.2901 | Train MAE: 0.2576 | Val MAE: 0.2738
+Epoch 008 | Train MSE: 0.2629 | Train MAE: 0.2423 | Val MAE: 0.2740
+Epoch 009 | Train MSE: 0.2400 | Train MAE: 0.2381 | Val MAE: 0.2729
+Epoch 010 | Train MSE: 0.2313 | Train MAE: 0.2411 | Val MAE: 0.2807
+Epoch 011 | Train MSE: 0.2275 | Train MAE: 0.2232 | Val MAE: 0.2655
+Epoch 012 | Train MSE: 0.2101 | Train MAE: 0.2217 | Val MAE: 0.2658
+Epoch 013 | Train MSE: 0.2065 | Train MAE: 0.2182 | Val MAE: 0.2654
+Epoch 014 | Train MSE: 0.2041 | Train MAE: 0.2249 | Val MAE: 0.2688
+Epoch 015 | Train MSE: 0.2018 | Train MAE: 0.2128 | Val MAE: 0.2594
+Epoch 016 | Train MSE: 0.1961 | Train MAE: 0.2077 | Val MAE: 0.2629
+Epoch 017 | Train MSE: 0.1904 | Train MAE: 0.2247 | Val MAE: 0.2791
+Epoch 018 | Train MSE: 0.1818 | Train MAE: 0.2069 | Val MAE: 0.2635
+Epoch 019 | Train MSE: 0.1885 | Train MAE: 0.2429 | Val MAE: 0.2841
+Epoch 020 | Train MSE: 0.1749 | Train MAE: 0.2038 | Val MAE: 0.2684
+Epoch 021 | Train MSE: 0.1730 | Train MAE: 0.1999 | Val MAE: 0.2649
+Epoch 022 | Train MSE: 0.1685 | Train MAE: 0.1911 | Val MAE: 0.2646
+Epoch 023 | Train MSE: 0.1638 | Train MAE: 0.1980 | Val MAE: 0.2592
+Epoch 024 | Train MSE: 0.1608 | Train MAE: 0.1910 | Val MAE: 0.2659
+Epoch 025 | Train MSE: 0.1585 | Train MAE: 0.1868 | Val MAE: 0.2634
+Epoch 026 | Train MSE: 0.1567 | Train MAE: 0.1873 | Val MAE: 0.2644
+Epoch 027 | Train MSE: 0.1590 | Train MAE: 0.1878 | Val MAE: 0.2551
+Epoch 028 | Train MSE: 0.1492 | Train MAE: 0.1858 | Val MAE: 0.2583
+Epoch 029 | Train MSE: 0.1475 | Train MAE: 0.1877 | Val MAE: 0.2667
+Epoch 030 | Train MSE: 0.1505 | Train MAE: 0.1996 | Val MAE: 0.2712
+Epoch 031 | Train MSE: 0.1502 | Train MAE: 0.1823 | Val MAE: 0.2654
+Epoch 032 | Train MSE: 0.1483 | Train MAE: 0.1891 | Val MAE: 0.2665
+Epoch 033 | Train MSE: 0.1464 | Train MAE: 0.1767 | Val MAE: 0.2640
+Epoch 034 | Train MSE: 0.1554 | Train MAE: 0.1931 | Val MAE: 0.2778
+Epoch 035 | Train MSE: 0.1429 | Train MAE: 0.1755 | Val MAE: 0.2617
+Epoch 036 | Train MSE: 0.1408 | Train MAE: 0.1798 | Val MAE: 0.2561
+Epoch 037 | Train MSE: 0.1390 | Train MAE: 0.1758 | Val MAE: 0.2729
+Epoch 038 | Train MSE: 0.1381 | Train MAE: 0.1815 | Val MAE: 0.2710
+Epoch 039 | Train MSE: 0.1326 | Train MAE: 0.1693 | Val MAE: 0.2618
+Epoch 040 | Train MSE: 0.1307 | Train MAE: 0.1935 | Val MAE: 0.2713
+Epoch 041 | Train MSE: 0.1320 | Train MAE: 0.1961 | Val MAE: 0.2826
+Epoch 042 | Train MSE: 0.1357 | Train MAE: 0.1683 | Val MAE: 0.2654
+Epoch 043 | Train MSE: 0.1362 | Train MAE: 0.1680 | Val MAE: 0.2665
+Epoch 044 | Train MSE: 0.1267 | Train MAE: 0.1668 | Val MAE: 0.2660
+Epoch 045 | Train MSE: 0.1277 | Train MAE: 0.1781 | Val MAE: 0.2799
+Epoch 046 | Train MSE: 0.1261 | Train MAE: 0.1687 | Val MAE: 0.2630
+Epoch 047 | Train MSE: 0.1317 | Train MAE: 0.1699 | Val MAE: 0.2679
+Epoch 048 | Train MSE: 0.1274 | Train MAE: 0.1721 | Val MAE: 0.2652
+Epoch 049 | Train MSE: 0.1240 | Train MAE: 0.1685 | Val MAE: 0.2654
+Epoch 050 | Train MSE: 0.1257 | Train MAE: 0.1881 | Val MAE: 0.2852
+Epoch 051 | Train MSE: 0.1205 | Train MAE: 0.1714 | Val MAE: 0.2725
+Epoch 052 | Train MSE: 0.1208 | Train MAE: 0.1736 | Val MAE: 0.2746
+
+Early stopping at epoch 52
+
+Best epoch: 27
+Best validation MAE: 0.2551
+
+Final regression metrics:
+               MAE    RMSE      R2  Spearman
+Train       0.1878  0.2570  0.8566    0.8956
+Validation  0.2551  0.3415  0.7054    0.7978
+
+Model and results saved successfully.

@@ -1,0 +1,62 @@
+/home/hamdaalhosani/Downloads/yes/envs/pepgate-mpnn/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Device: cpu
+Features: all
+Training records: 3070
+Validation records: 383
+Epoch 001 | Train MSE: 0.9014 | Train MAE: 0.3883 | Val MAE: 0.3888
+Epoch 002 | Train MSE: 0.5793 | Train MAE: 0.3675 | Val MAE: 0.3618
+Epoch 003 | Train MSE: 0.4758 | Train MAE: 0.3171 | Val MAE: 0.3269
+Epoch 004 | Train MSE: 0.3867 | Train MAE: 0.2869 | Val MAE: 0.3019
+Epoch 005 | Train MSE: 0.3110 | Train MAE: 0.2669 | Val MAE: 0.2894
+Epoch 006 | Train MSE: 0.2799 | Train MAE: 0.2507 | Val MAE: 0.2831
+Epoch 007 | Train MSE: 0.2596 | Train MAE: 0.2394 | Val MAE: 0.2691
+Epoch 008 | Train MSE: 0.2388 | Train MAE: 0.2361 | Val MAE: 0.2751
+Epoch 009 | Train MSE: 0.2256 | Train MAE: 0.2286 | Val MAE: 0.2716
+Epoch 010 | Train MSE: 0.2145 | Train MAE: 0.2233 | Val MAE: 0.2685
+Epoch 011 | Train MSE: 0.2032 | Train MAE: 0.2176 | Val MAE: 0.2670
+Epoch 012 | Train MSE: 0.2039 | Train MAE: 0.2216 | Val MAE: 0.2641
+Epoch 013 | Train MSE: 0.2006 | Train MAE: 0.2101 | Val MAE: 0.2618
+Epoch 014 | Train MSE: 0.1922 | Train MAE: 0.2070 | Val MAE: 0.2629
+Epoch 015 | Train MSE: 0.1865 | Train MAE: 0.2073 | Val MAE: 0.2681
+Epoch 016 | Train MSE: 0.1837 | Train MAE: 0.2052 | Val MAE: 0.2597
+Epoch 017 | Train MSE: 0.1775 | Train MAE: 0.2046 | Val MAE: 0.2653
+Epoch 018 | Train MSE: 0.1729 | Train MAE: 0.1971 | Val MAE: 0.2614
+Epoch 019 | Train MSE: 0.1692 | Train MAE: 0.1999 | Val MAE: 0.2530
+Epoch 020 | Train MSE: 0.1645 | Train MAE: 0.1921 | Val MAE: 0.2611
+Epoch 021 | Train MSE: 0.1629 | Train MAE: 0.1980 | Val MAE: 0.2621
+Epoch 022 | Train MSE: 0.1570 | Train MAE: 0.1869 | Val MAE: 0.2586
+Epoch 023 | Train MSE: 0.1590 | Train MAE: 0.1937 | Val MAE: 0.2624
+Epoch 024 | Train MSE: 0.1593 | Train MAE: 0.1905 | Val MAE: 0.2588
+Epoch 025 | Train MSE: 0.1548 | Train MAE: 0.1969 | Val MAE: 0.2656
+Epoch 026 | Train MSE: 0.1489 | Train MAE: 0.1816 | Val MAE: 0.2627
+Epoch 027 | Train MSE: 0.1523 | Train MAE: 0.1913 | Val MAE: 0.2644
+Epoch 028 | Train MSE: 0.1509 | Train MAE: 0.1831 | Val MAE: 0.2540
+Epoch 029 | Train MSE: 0.1449 | Train MAE: 0.1801 | Val MAE: 0.2632
+Epoch 030 | Train MSE: 0.1472 | Train MAE: 0.1863 | Val MAE: 0.2665
+Epoch 031 | Train MSE: 0.1478 | Train MAE: 0.1821 | Val MAE: 0.2550
+Epoch 032 | Train MSE: 0.1354 | Train MAE: 0.1755 | Val MAE: 0.2673
+Epoch 033 | Train MSE: 0.1358 | Train MAE: 0.1789 | Val MAE: 0.2674
+Epoch 034 | Train MSE: 0.1341 | Train MAE: 0.1753 | Val MAE: 0.2555
+Epoch 035 | Train MSE: 0.1357 | Train MAE: 0.1778 | Val MAE: 0.2609
+Epoch 036 | Train MSE: 0.1292 | Train MAE: 0.1700 | Val MAE: 0.2672
+Epoch 037 | Train MSE: 0.1327 | Train MAE: 0.1747 | Val MAE: 0.2537
+Epoch 038 | Train MSE: 0.1293 | Train MAE: 0.1822 | Val MAE: 0.2621
+Epoch 039 | Train MSE: 0.1252 | Train MAE: 0.1744 | Val MAE: 0.2605
+Epoch 040 | Train MSE: 0.1242 | Train MAE: 0.1658 | Val MAE: 0.2653
+Epoch 041 | Train MSE: 0.1229 | Train MAE: 0.1661 | Val MAE: 0.2643
+Epoch 042 | Train MSE: 0.1235 | Train MAE: 0.1715 | Val MAE: 0.2679
+Epoch 043 | Train MSE: 0.1231 | Train MAE: 0.1642 | Val MAE: 0.2557
+Epoch 044 | Train MSE: 0.1180 | Train MAE: 0.1742 | Val MAE: 0.2691
+
+Early stopping at epoch 44
+
+Best epoch: 19
+Best validation MAE: 0.2530
+
+Final regression metrics:
+               MAE    RMSE      R2  Spearman
+Train       0.1999  0.2731  0.8380    0.8836
+Validation  0.2530  0.3361  0.7146    0.7981
+
+Model and results saved successfully.
